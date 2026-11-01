@@ -16,7 +16,6 @@ public:
 	webrtc::scoped_refptr<webrtc::VideoTrackSourceInterface> makeVideoSource(webrtc::Thread *signalingThread, webrtc::Thread *workerThread) override;
     void adaptVideoSource(webrtc::scoped_refptr<webrtc::VideoTrackSourceInterface> videoSource, int width, int height, int fps) override;
 	std::unique_ptr<VideoCapturerInterface> makeVideoCapturer(webrtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source, std::string deviceId, std::function<void(VideoState)> stateUpdated, std::function<void(PlatformCaptureInfo)> captureInfoUpdated, std::shared_ptr<PlatformContext> platformContext, std::pair<int, int> &outResolution) override;
-    std::unique_ptr<webrtc::NetworkMonitorFactory> createNetworkMonitorFactory() override;
 private:
 	std::unique_ptr<webrtc::VideoEncoderFactory> hardwareVideoEncoderFactory;
 	std::unique_ptr<webrtc::VideoEncoderFactory> softwareVideoEncoderFactory;
