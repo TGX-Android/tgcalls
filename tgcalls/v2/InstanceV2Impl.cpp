@@ -1171,8 +1171,10 @@ public:
             callConfig.audio_state = _channelManager->media_engine()->voice().GetAudioState();
             _call = peerConnectionFactoryDependencies.media_factory->CreateCall(std::move(callConfig));
 
+#ifndef WEBRTC_ANDROID
             SetAudioInputDeviceById(_audioDeviceModule.get(), _devicesConfig.audioInputId);
             SetAudioOutputDeviceById(_audioDeviceModule.get(), _devicesConfig.audioOutputId);
+#endif
         });
 
         _uniqueRandomIdGenerator.reset(new webrtc::UniqueRandomIdGenerator());
